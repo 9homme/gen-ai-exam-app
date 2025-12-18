@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gen AI Exam App
+
+A premium, glassmorphism-styled online exam platform built with Next.js. This application loads exam questions from CSV files, randomizes them on each session, and persists user progress.
+
+## Features
+
+- **Dynamic CSV Loading**: Switch between different exam question sets (e.g., `data.csv`, `ai-gen.csv`) directly from the UI.
+- **Randomization**: Questions and options are shuffled on every new session using the Fisher-Yates algorithm.
+- **State Persistence**: Progress is saved to `localStorage`, allowing users to refresh or close the browser without losing their place.
+- **Immediate Feedback**: Instant correct/wrong feedback with score tracking.
+- **Glassmorphism UI**: A modern, aesthetically pleasing interface using Vanilla CSS Modules.
+- **Responsive Design**: Optimized for various screen sizes.
+
+## Tech Stack
+
+- **Framework**: Next.js 14
+- **Language**: TypeScript
+- **Styling**: CSS Modules (Vanilla CSS)
+- **Icons**: Lucide React
+- **Data Parsing**: Papaparse (CSV)
 
 ## Getting Started
 
-First, run the development server:
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/9homme/gen-ai-exam-app.git
+    cd gen-ai-exam-app
+    ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3.  **Run the development server**:
+    ```bash
+    npm run dev
+    ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4.  **Open the app**:
+    visit [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding New Exams
 
-## Learn More
+To add a new exam:
+1.  Create a CSV file with the following columns: `Sequential_ID`, `Original_ID`, `Topic`, `Question_Text`, `Option_A`, `Option_B`, `Option_C`, `Option_D`, `Correct_Answer`.
+2.  Place the CSV file in the `public/` directory.
+3.  The app will automatically detect the new file and add it to the dropdown selector.
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
